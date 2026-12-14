@@ -63,4 +63,23 @@ public class CheckoutServiceTests
     }
 
 
+    //04
+    [Test]
+    public void CalculateFinalPrice_Save10_Returns70()
+    {
+        // Arrange
+        var discountMock = new Mock<IDiscountService>();
+
+        discountMock
+            .Setup(x => x.GetDiscount("SAVE10"))
+            .Returns(10m);
+
+        var checkout = new CheckoutService(discountMock.Object);
+
+        // Act
+        decimal actual = checkout.CalculateFinalPrice(80m, "SAVE10");
+
+        // Assert
+        Assert.That(actual, Is.EqualTo(70m));
+    }
 }
