@@ -81,5 +81,12 @@ public class CheckoutServiceTests
 
         // Assert
         Assert.That(actual, Is.EqualTo(70m));
+
+        //05
+        //Verify
+        discountMock.Verify(
+        x => x.GetDiscount("SAVE10"),
+        Times.Once()
+        );
     }
 }
