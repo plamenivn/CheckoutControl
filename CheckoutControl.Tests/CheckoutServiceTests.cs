@@ -34,7 +34,7 @@ public class CheckoutServiceTests
     [TestCase(101, true)]
     public void IsFreeDelivery_BoundaryValues_ReturnsExpectedResult(
     decimal amount, bool expected)
-    {
+    {   
         // Arrange
         var discountMock = new Mock<IDiscountService>();
         var checkout = new CheckoutService(discountMock.Object);
