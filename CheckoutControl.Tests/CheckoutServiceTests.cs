@@ -89,4 +89,26 @@ public class CheckoutServiceTests
         Times.Once()
         );
     }
+
+
+    //06
+    [Test]
+    public void CalculateFinalPrice_EmptyPromoCode_ReturnsOriginalPrice()
+    {
+        // Arrange
+        var discountMock = new Mock<IDiscountService>();
+        var checkout = new CheckoutService(discountMock.Object);
+
+        // Act
+        decimal actual = checkout.CalculateFinalPrice(80m, "");
+
+        // Assert
+        Assert.That(actual, Is.EqualTo(80m));
+
+        // Verify
+        discountMock.Verify(
+            x => x.GetDiscount(It.IsAny<string>()),
+            Times.Never()
+        );
+    }
 }
