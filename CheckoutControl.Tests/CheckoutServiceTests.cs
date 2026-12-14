@@ -29,6 +29,7 @@ public class CheckoutServiceTests
     // 4) Verify / Times.Once за SAVE10
     // 5) Verify / Times.Never за празен промокод
 
+    //01
     [TestCase(99, false)]
     [TestCase(100, true)]
     [TestCase(101, true)]
@@ -45,5 +46,21 @@ public class CheckoutServiceTests
         // Assert
         Assert.That(actual, Is.EqualTo(expected));
     }
+
+
+    //03
+    [Test]
+    public void IsFreeDelivery_NegativeAmount_ThrowsArgumentOutOfRangeException()
+    {
+        // Arrange
+        var discountMock = new Mock<IDiscountService>();
+        var checkout = new CheckoutService(discountMock.Object);
+
+        // Act & Assert
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => checkout.IsFreeDelivery(-1m)
+        );
+    }
+
 
 }

@@ -17,6 +17,7 @@ public class CheckoutService
         if (amount < 0m)
             throw new ArgumentOutOfRangeException();
 
+        //02
         return amount >= 100m;
     }
 
