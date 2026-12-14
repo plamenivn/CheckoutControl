@@ -11,6 +11,7 @@ public class CheckoutService
 
     // Доставката е безплатна при сума ПОНЕ 100 евро.
     // В метода е оставена една умишлена логическа грешка.
+   
     public bool IsFreeDelivery(decimal amount)
     {
         if (amount < 0m)

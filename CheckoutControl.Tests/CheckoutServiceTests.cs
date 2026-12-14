@@ -28,4 +28,22 @@ public class CheckoutServiceTests
     // 3) Setup / Returns + Assert.That за промокод SAVE10
     // 4) Verify / Times.Once за SAVE10
     // 5) Verify / Times.Never за празен промокод
+
+    [TestCase(99, false)]
+    [TestCase(100, true)]
+    [TestCase(101, true)]
+    public void IsFreeDelivery_BoundaryValues_ReturnsExpectedResult(
+    decimal amount, bool expected)
+    {
+        // Arrange
+        var discountMock = new Mock<IDiscountService>();
+        var checkout = new CheckoutService(discountMock.Object);
+
+        // Act
+        bool actual = checkout.IsFreeDelivery(amount);
+
+        // Assert
+        Assert.That(actual, Is.EqualTo(expected));
+    }
+
 }
